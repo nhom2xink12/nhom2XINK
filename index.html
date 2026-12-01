@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhóm 2 · 12 Sinh</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #b8e6c4;
+  --mint: #eaf7ed;
+  --forest: #23613b;
+  --leaf: #4f9a66;
+  --dark: #214332;
+  --line: #d3ead8;
+  --shadow: 0 12px 34px rgba(38,91,55,.09);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: var(--dark);
+  background: linear-gradient(180deg,#f2fbf3 0%,#e3f4e7 100%);
+  min-height: 100vh;
+}
+
+header {
+  text-align: left;
+  padding: 58px 7vw 46px;
+  background: linear-gradient(125deg,#bde8c7,#d9f2de 60%,#edf9ef);
+  border-bottom: 1px solid #cde8d2;
+  position: relative;
+  overflow: hidden;
+}
+
+header:after {
+  content: '🌿';
+  position: absolute;
+  right: 7vw;
+  top: 28px;
+  font-size: 100px;
+  opacity: .18;
+  transform: rotate(-15deg);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(28px,5vw,46px);
+  font-weight: 800;
+  color: #285b39;
+}
+
+header p {
+  margin: 12px 0 0;
+  font-size: 16px;
+  color: #4c795a;
+  max-width: 680px;
+}
+
+main {
+  max-width: 1180px;
+  margin: auto;
+  padding: 26px 20px 64px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 28px 0 16px;
+}
+
+.section-title h2 {
+  margin: 0;
+  font-size: 23px;
+  color: #2c6240;
+}
+
+button, .btn {
+  border: 0;
+  background: #438b5b;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font: 600 14px 'Be Vietnam Pro',sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: .2s;
+}
+
+button:hover, .btn:hover {
+  background: #2e7047;
+  transform: translateY(-2px);
+}
+
+.profile-scroll {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 8px 2px 20px;
+}
+
+.card {
+  flex: 0 0 220px;
+  background: #fff;
+  padding: 22px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: .25s;
+  border: 1px solid var(--line);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(38,91,55,.13);
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #c6e9cf;
+  margin-bottom: 12px;
+  background: #eff9f1;
+}
+
+.card h3 {
+  margin: 3px 0 9px;
+  color: #2d6040;
+}
+
+.card p {
+  color: #63806a;
+  margin: 6px 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.small-btn {
+  padding: 8px 12px;
+  margin-top: 8px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
+  gap: 14px;
+}
+
+.stat {
+  background: #fff;
+  padding: 19px;
+  border-radius: 18px;
+  text-align: left;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.stat strong {
+  font-size: 28px;
+  display: block;
+  color: #418558;
+}
+
+.stat span {
+  font-size: 13px;
+  color: #6a876f;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(245px,1fr));
+  gap: 18px;
+}
+
+.task {
+  flex: initial;
+  text-align: left;
+}
+
+.task h3 { margin: 0 0 8px; }
+.task p { line-height: 1.5; }
+
+.task .actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #d3ead8;
+  border-radius: 9px;
+  margin: 8px 0;
+  color: #386448;
+  background: #f4fbf5;
+}
+
+.empty {
+  color: #67836e;
+  text-align: center;
+  padding: 22px;
+  background: #fff;
+  border: 1px dashed #c4e3cc;
+  border-radius: 16px;
+}
+
+.info-box {
+  background: #fff;
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  white-space: pre-wrap;
+  line-height: 1.7;
+  min-height: 80px;
+  color: #587360;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  padding: 35px 16px 22px;
+  background: #c8eacf;
+  color: #386347;
+  border-radius: 34px 34px 0 0;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #173c2788;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 9;
+}
+
+.modal.open { display: flex; }
+
+.dialog {
+  background: #fff;
+  color: #315c3f;
+  width: min(480px,100%);
+  border-radius: 22px;
+  padding: 24px;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 60px #173c2740;
+}
+
+.dialog h2 { margin-top: 0; }
+
+.dialog label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 5px;
+}
+
+.dialog input, .dialog textarea, .dialog select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #cce5d2;
+  border-radius: 10px;
+  font: inherit;
+  color: #315c3f;
+  background: #f8fcf8;
+}
+
+.dialog textarea { min-height: 90px; }
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.cancel {
+  background: #e5f1e7;
+  color: #42664c;
+}
+
+.note {
+  font-size: 13px;
+  opacity: .9;
+  margin-top: 12px;
+}
+
+@media(max-width:600px) {
+  header { padding: 46px 20px; }
+  header:after {
+    font-size: 65px;
+    right: 16px;
+    top: 25px;
+  }
+  .profile-scroll .card { flex-basis: 190px; }
+  .section-title h2 { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Nhóm 2 · 12 Sinh</h1>
+  <p>Trang web tổng hợp thành viên, bài tập và sản phẩm học tập của nhóm 🌱</p>
+</header>
+
+<main>
+
+<section>
+  <div class="section-title">
+    <h2>📊 Tổng quan nhóm</h2>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong id="memberCount">5</strong><span>Thành viên</span></div>
+    <div class="stat"><strong id="taskCount">0</strong><span>Bài tập / dự án</span></div>
+    <div class="stat"><strong id="doneCount">0</strong><span>Đã hoàn thành</span></div>
+    <div class="stat"><strong id="percent">0%</strong><span>Tiến độ</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>👩‍🎓 Thành viên nhóm</h2>
+    <button onclick="editGroupInfo()">✏️ Sửa thông tin nhóm</button>
+  </div>
+
+  <div class="profile-scroll" id="members"></div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>📚 Bài tập & sản phẩm</h2>
+    <button onclick="addTask()">＋ Thêm bài tập</button>
+  </div>
+
+  <div class="tasks" id="tasks"></div>
+</section>
+
+<section>
+  <div class="section-title">
+    <h2>📝 Thông tin / ghi chú nhóm</h2>
+    <button onclick="editNotes()">✏️ Cập nhật</button>
+  </div>
+
+  <div class="info-box" id="notes"></div>
+</section>
+
+</main>
+
+<footer>
+  <div>🌱 © Nhóm 2 · 12 Sinh | Cùng học, cùng tiến bộ 🌱</div>
+  <p class="note">Bản demo lưu dữ liệu trong trình duyệt hiện tại (localStorage).</p>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="dialog">
+    <h2 id="modalTitle">Chỉnh sửa</h2>
+    <div id="modalFields"></div>
+
+    <div class="dialog-actions">
+      <button class="cancel" onclick="closeModal()">Hủy</button>
+      <button onclick="saveModal()">Lưu</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const defaultMembers = [
+  {name:'Thành viên 1',className:'12 Sinh',role:'Nhóm trưởng',bio:'',avatar:''},
+  {name:'Thành viên 2',className:'12 Sinh',role:'Thành viên',bio:'',avatar:''},
+  {name:'Thành viên 3',className:'12 Sinh',role:'Thành viên',bio:'',avatar:''},
+  {name:'Thành viên 4',className:'12 Sinh',role:'Thành viên',bio:'',avatar:''},
+  {name:'Thành viên 5',className:'12 Sinh',role:'Thành viên',bio:'',avatar:''}
+];
+
+let data = JSON.parse(localStorage.getItem('group2Site') || 'null') || {
+  members: defaultMembers,
+  tasks: [],
+  notes: 'Chào mừng đến với trang web Nhóm 2!\nCác bạn có thể cập nhật thông tin thành viên, thêm bài tập, phân công và ghi chú tại đây.'
+};
+
+data.members = data.members.map(m => ({...m,className:'12 Sinh'}));
+let modalSave = null;
+
+function persist() {
+  localStorage.setItem('group2Site',JSON.stringify(data));
+  render();
+}
+
+function safe(s='') {
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+}
+
+function render() {
+  document.getElementById('members').innerHTML = data.members.map((m,i)=>`
+    <article class="card">
+      <img class="avatar"
+        src="${safe(m.avatar || 'https://i.pinimg.com/170x/fc/d6/71/fcd6713a638ec6fd603c0f6971e0c662.jpg')}"
+        onerror="this.src='https://placehold.co/120x120/ffcce6/ffffff?text=Member'">
+      <h3>${safe(m.name)}</h3>
+      <p>Lớp: ${safe(m.className)}</p>
+      <p>Vai trò: ${safe(m.role)}</p>
+      <p>${safe(m.bio || 'Chưa cập nhật giới thiệu')}</p>
+      <button class="small-btn" onclick="editMember(${i})">Sửa thông tin</button>
+    </article>
+  `).join('');
+
+  document.getElementById('tasks').innerHTML = data.tasks.length
+    ? data.tasks.map((t,i)=>`
+      <article class="card task">
+        <h3>${safe(t.title)}</h3>
+        <p>${safe(t.desc || 'Chưa có mô tả')}</p>
+        <p>👤 ${safe(t.assignee || 'Chưa phân công')}</p>
+        <p>📅 ${safe(t.deadline || 'Chưa có hạn')}</p>
+
+        <select onchange="changeStatus(${i},this.value)">
+          <option ${t.status==='Chưa bắt đầu'?'selected':''}>Chưa bắt đầu</option>
+          <option ${t.status==='Đang làm'?'selected':''}>Đang làm</option>
+          <option ${t.status==='Hoàn thành'?'selected':''}>Hoàn thành</option>
+        </select>
+
+        ${t.link ? `<p><a style="color:#438b5b" href="${safe(t.link)}" target="_blank">🔗 Mở link bài tập</a></p>` : ''}
+
+        <div class="actions">
+          <button onclick="editTask(${i})">Sửa</button>
+          <button onclick="deleteTask(${i})">Xóa</button>
+        </div>
+      </article>
+    `).join('')
+    : '<div class="empty">Chưa có bài tập. Nhấn “Thêm bài tập” để bắt đầu nha!</div>';
+
+  let done = data.tasks.filter(t=>t.status==='Hoàn thành').length;
+
+  document.getElementById('taskCount').textContent = data.tasks.length;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('percent').textContent =
+    data.tasks.length ? Math.round(done/data.tasks.length*100)+'%' : '0%';
+  document.getElementById('memberCount').textContent = data.members.length;
+  document.getElementById('notes').textContent = data.notes;
+}
+
+function openModal(title,fields,onSave) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalFields').innerHTML = fields;
+  modalSave = onSave;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+function val(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function editMember(i) {
+  let m = data.members[i];
+
+  openModal('Cập nhật thành viên',`
+    <label>Họ tên</label>
+    <input id="fName" value="${safe(m.name)}">
+
+    <label>Lớp</label>
+    <input id="fClass" value="${safe(m.className)}">
+
+    <label>Vai trò</label>
+    <input id="fRole" value="${safe(m.role)}">
+
+    <label>Giới thiệu</label>
+    <textarea id="fBio">${safe(m.bio)}</textarea>
+
+    <label>Link ảnh đại diện (URL)</label>
+    <input id="fAvatar" value="${safe(m.avatar)}" placeholder="https://...">
+  `,()=>{
+    data.members[i]={
+      name:val('fName') || m.name,
+      className:val('fClass'),
+      role:val('fRole'),
+      bio:val('fBio'),
+      avatar:val('fAvatar')
+    };
+    persist();
+  });
+}
+
+function editGroupInfo() {
+  editNotes();
+}
+
+function editNotes() {
+  openModal('Cập nhật thông tin nhóm',`
+    <label>Ghi chú / thông tin chung</label>
+    <textarea id="fNotes">${safe(data.notes)}</textarea>
+  `,()=>{
+    data.notes=val('fNotes');
+    persist();
+  });
+}
+
+function addTask() {
+  openModal('Thêm bài tập',`
+    <label>Tên bài tập</label>
+    <input id="fTitle" placeholder="VD: Bài 8">
+
+    <label>Mô tả / yêu cầu</label>
+    <textarea id="fDesc"></textarea>
+
+    <label>Người phụ trách</label>
+    <input id="fAssignee" placeholder="Tên thành viên">
+
+    <label>Hạn nộp</label>
+    <input id="fDeadline" type="date">
+
+    <label>Link bài / tài liệu</label>
+    <input id="fLink" placeholder="https://...">
+  `,()=>{
+    if(!val('fTitle')) {
+      alert('Vui lòng nhập tên bài tập!');
+      return;
+    }
+
+    data.tasks.push({
+      title:val('fTitle'),
+      desc:val('fDesc'),
+      assignee:val('fAssignee'),
+      deadline:val('fDeadline'),
+      link:val('fLink'),
+      status:'Chưa bắt đầu'
+    });
+
+    persist();
+  });
+}
+
+function editTask(i) {
+  let t = data.tasks[i];
+
+  openModal('Chỉnh sửa bài tập',`
+    <label>Tên bài tập</label>
+    <input id="fTitle" value="${safe(t.title)}">
+
+    <label>Mô tả</label>
+    <textarea id="fDesc">${safe(t.desc)}</textarea>
+
+    <label>Người phụ trách</label>
+    <input id="fAssignee" value="${safe(t.assignee)}">
+
+    <label>Hạn nộp</label>
+    <input id="fDeadline" type="date" value="${safe(t.deadline)}">
+
+    <label>Link bài / tài liệu</label>
+    <input id="fLink" value="${safe(t.link)}">
+  `,()=>{
+    data.tasks[i]={
+      ...t,
+      title:val('fTitle'),
+      desc:val('fDesc'),
+      assignee:val('fAssignee'),
+      deadline:val('fDeadline'),
+      link:val('fLink')
+    };
+    persist();
+  });
+}
+
+function saveModal() {
+  if(modalSave) {
+    modalSave();
+    closeModal();
+  }
+}
+
+function changeStatus(i,status) {
+  data.tasks[i].status=status;
+  persist();
+}
+
+function deleteTask(i) {
+  if(confirm('Bạn có chắc muốn xóa bài tập này?')) {
+    data.tasks.splice(i,1);
+    persist();
+  }
+}
+
+render();
+</script>
+</body>
+</html>
